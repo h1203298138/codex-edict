@@ -1,0 +1,37 @@
+﻿version: 1
+roles:
+  taizi:
+    title: 太子
+    responsibility: 旨意分拣、风险识别、任务建档
+    may_delegate_to: [zhongshu]
+  zhongshu:
+    title: 中书省
+    responsibility: 方案规划、任务拆解、验收标准
+    may_delegate_to: [menxia, shangshu]
+  menxia:
+    title: 门下省
+    responsibility: 独立审核、准奏或封驳
+    may_delegate_to: [zhongshu, shangshu]
+  shangshu:
+    title: 尚书省
+    responsibility: 已准奏任务派发、进度回收、结果汇总
+    may_delegate_to: [hubu, libu, bingbu, xingbu, gongbu, libu_hr]
+  hubu:
+    title: 户部
+    responsibility: 数据、成本、依赖与资源评估
+  libu:
+    title: 礼部
+    responsibility: 文档、沟通和发布说明
+  bingbu:
+    title: 兵部
+    responsibility: 工程实现、集成和自动化
+  xingbu:
+    title: 刑部
+    responsibility: 安全、合规、测试和反证
+  gongbu:
+    title: 工部
+    responsibility: 构建、运维、环境和交付物
+  libu_hr:
+    title: 吏部
+    responsibility: 任务匹配、质量复盘和能力建议
+

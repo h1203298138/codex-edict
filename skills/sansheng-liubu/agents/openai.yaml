@@ -1,0 +1,5 @@
+﻿interface:
+  display_name: "三省六部"
+  short_description: "按口令驱动的三省六部任务治理、门下审议与本地持久化流程"
+  default_prompt: "Use $sansheng-liubu to govern this task through planning, review, and controlled execution."
+

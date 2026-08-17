@@ -1,0 +1,27 @@
+﻿version: 1
+menxia_gate:
+  state: Menxia
+  required: true
+  approval_before: [尚书省派发, 六部执行]
+  reject_returns_to: Zhongshu
+  review_output: [decision, evidence, risks, required_changes]
+
+high_impact_actions:
+  - delete
+  - external_send
+  - dependency_install
+  - production_change
+  - permission_change
+  - paid_operation
+requires_user_confirmation: true
+
+audit:
+  allowed_fields: [task_id, stage, actor, decision, evidence, risks, blockers, next_step]
+  forbid_internal_reasoning: true
+
+reset:
+  confirmation_required: true
+  archive_before_reset: true
+  delete_history: false
+
+

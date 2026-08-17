@@ -1,0 +1,24 @@
+﻿version: 1
+provider: sqlite
+
+sqlite:
+  path: state/court.db
+  snapshot_state: state/court-state.json
+  snapshot_ledger: state/task-ledger.json
+  archive_dir: state/archive
+
+backup:
+  enabled: true
+  on_reset: true
+  retention_count: 10
+
+mysql:
+  enabled: false
+  dsn_env: EDICT_MYSQL_DSN
+  credentials_source: environment_or_local_credential_store
+
+redis:
+  enabled: false
+  purpose: optional_notifications_and_distributed_locks
+  dsn_env: EDICT_REDIS_DSN
+

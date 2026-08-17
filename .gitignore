@@ -1,0 +1,12 @@
+﻿# Local runtime state
+state/court.db
+state/archive/*
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# The original Edict repository is kept locally for reference only.
+edict/

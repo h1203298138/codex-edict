@@ -1,0 +1,25 @@
+﻿version: 1
+states:
+  Pending: {next: Taizi, owner: 太子}
+  Taizi: {next: Zhongshu, owner: 中书省}
+  Zhongshu: {next: Menxia, owner: 中书省}
+  Menxia: {next: Assigned, owner: 门下省, reject_to: Zhongshu}
+  Assigned: {next: Doing, owner: 尚书省}
+  Doing: {next: Review, owner: 六部}
+  Review: {next: Done, owner: 尚书省}
+  Done: {terminal: true, owner: 中书省}
+  Cancelled: {terminal: true, owner: 皇上}
+
+direct_department_order:
+  allowed: [礼部, 户部, 兵部, 刑部, 工部, 吏部]
+  bypass: 尚书省自动选部
+  still_requires: [中书省定界, 门下省审核]
+
+commands:
+  court_start: 上朝
+  create_task: [朕有旨：, 着<部>办理：]
+  report: [启奏, 有何进展]
+  review: 门下省复审
+  pause: 急递：停
+  reset: 新朝伊始
+
